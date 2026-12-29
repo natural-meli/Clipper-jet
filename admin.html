@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>CLIPPJET Admin — Front-end Control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0A0A0F;color:#fff;font-family:Inter,system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(600px 320px at 10% -5%,rgba(0,229,255,.16),transparent 60%),radial-gradient(600px 360px at 95% 0,rgba(255,46,147,.13),transparent 60%),radial-gradient(500px 500px at 50% 110%,rgba(124,58,237,.14),transparent 60%);pointer-events:none}
+a{color:#7ddcff}button,input,select,textarea{font:inherit}button{cursor:pointer;min-height:40px}button:disabled{opacity:.55;cursor:wait}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;margin:0}.muted{color:rgba(255,255,255,.62)}.small{font-size:.82rem}
+.grad{background:linear-gradient(90deg,#00E5FF,#7C3AED,#FF2E93);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:24px;backdrop-filter:blur(14px);padding:20px}
+.btn{border:0;border-radius:999px;padding:10px 18px;font-weight:700;color:#fff;background:linear-gradient(90deg,#00B8D9,#7C3AED,#FF2E93)}
+.btn2{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;border-radius:999px;padding:9px 15px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn2:hover,.btn:hover{filter:brightness(1.15)}.danger{color:#ff8fab}.ok{color:#5eead4}.warn{color:#fbbf24}
+input,select,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#fff;padding:11px 13px;min-height:44px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#00E5FF}select option{background:#15151f}
+label{font-size:.82rem;font-weight:600;color:rgba(255,255,255,.75);display:block;margin-bottom:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.72rem;font-weight:800;background:rgba(0,229,255,.13);color:#7ddcff;border:1px solid rgba(0,229,255,.3)}
+.pill.pink{background:rgba(255,46,147,.13);color:#ff9ec4;border-color:rgba(255,46,147,.35)}
+.pill.grey{background:rgba(255,255,255,.07);color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.15)}
+.pill.green{background:rgba(45,212,191,.12);color:#5eead4;border-color:rgba(45,212,191,.35)}
+.pill.amber{background:rgba(251,191,36,.12);color:#fcd34d;border-color:rgba(251,191,36,.35)}
+#auth{min-height:100svh;display:grid;place-items:center;padding:22px;position:relative}
+.authbox{width:min(440px,100%);text-align:center;padding:34px 26px}
+.logo{width:72px;height:72px;margin:0 auto 16px;border-radius:22px;display:grid;place-items:center;font-family:Poppins;font-weight:800;font-size:1.7rem;background:linear-gradient(135deg,#00E5FF,#7C3AED,#FF2E93);box-shadow:0 18px 45px rgba(124,58,237,.45)}
+.err{color:#ff8fab;min-height:20px;font-size:.88rem}
+#app{display:none;position:relative}
+header{position:sticky;top:0;z-index:30;background:rgba(10,10,15,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
+.hwrap{max-width:1280px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px 18px 8px}
+.hlogo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,#00E5FF,#7C3AED,#FF2E93);flex:none}
+.pubbar{max-width:1280px;margin:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 18px 12px}
+#pubStatus{flex:1;min-width:220px;font-size:.86rem;color:rgba(255,255,255,.78)}
+.layout{max-width:1280px;margin:auto;display:grid;grid-template-columns:232px 1fr;gap:22px;padding:22px 18px 110px}
+aside{position:sticky;top:136px;align-self:start;display:flex;flex-direction:column;gap:6px}
+.navbtn{display:flex;align-items:center;gap:11px;text-align:left;border:1px solid transparent;background:transparent;color:rgba(255,255,255,.72);border-radius:16px;padding:11px 14px;font-weight:600;width:100%}
+.navbtn.active{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);color:#fff}.navbtn .ic{width:22px;text-align:center}
+main{min-width:0}.section{display:none}.section.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.shead{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}.shead h2{font-size:1.65rem}
+.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.kpi .num{font-family:Poppins;font-size:2rem;font-weight:800;margin:6px 0 2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.spread{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.toolbar{display:grid;grid-template-columns:1fr 180px 180px auto;gap:10px;margin-bottom:16px}
+.item{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
+.item:last-child{border-bottom:0}.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,#7C3AED,#FF2E93);flex:none}
+.mini{padding:7px 12px;min-height:36px;font-size:.82rem}
+.switch{width:52px;height:30px;min-height:30px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);position:relative;flex:none;padding:0}
+.switch:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.switch[aria-checked="true"]{background:linear-gradient(90deg,#00B8D9,#7C3AED)}.switch[aria-checked="true"]:after{left:25px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}
+th{color:rgba(255,255,255,.55);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;word-break:break-all}
+.notice{border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.08);border-radius:18px;padding:14px 16px}
+.errbox{border:1px solid rgba(255,46,147,.45);background:rgba(255,46,147,.08);border-radius:18px;padding:14px 16px;margin-bottom:16px}
+.control{border:1px solid rgba(0,229,255,.35);background:linear-gradient(135deg,rgba(0,229,255,.08),rgba(124,58,237,.1),rgba(255,46,147,.07))}
+.ctlgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.ctlgrid div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:13px}
+.adprev{border:1.5px dashed rgba(255,255,255,.28);border-radius:16px;display:grid;place-items:center;text-align:center;color:rgba(255,255,255,.6);background:rgba(255,255,255,.03);padding:14px}
+.empty{text-align:center;padding:36px 16px;color:rgba(255,255,255,.6)}
+.planbox{border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:16px;display:grid;gap:10px;align-content:start}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:#00E5FF;animation:sp 0.8s linear infinite;margin:0 auto 14px}@keyframes sp{to{transform:rotate(360deg)}}
+#bottomnav{display:none;position:fixed;left:10px;right:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:40;background:rgba(18,18,28,.94);border:1px solid rgba(255,255,255,.13);border-radius:22px;backdrop-filter:blur(18px);padding:6px}
+#bottomnav .bn{flex:1;background:none;border:0;color:rgba(255,255,255,.65);font-size:.68rem;font-weight:700;border-radius:16px;padding:7px 2px;min-height:52px}
+#bottomnav .bn span{display:block;font-size:1.15rem;margin-bottom:2px}#bottomnav .bn.active{color:#fff;background:rgba(255,255,255,.09)}
+#overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:60;place-items:end center;padding:14px}
+.modal{width:min(500px,100%);max-height:88svh;overflow:auto}
+#toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:80;background:#1c1c2b;border:1px solid rgba(0,229,255,.4);color:#fff;padding:13px 20px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.seg{display:flex;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;color:rgba(255,255,255,.7);border-radius:999px;font-weight:700;padding:9px}
+.seg button.active{background:linear-gradient(90deg,#00B8D9,#7C3AED,#FF2E93);color:#fff}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}.toolbar{grid-template-columns:1fr 1fr}.ctlgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){aside{display:none}.layout{grid-template-columns:1fr;padding:18px 14px 130px}
+ #bottomnav{display:flex}.g2,.g3,.ctlgrid{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr}.hwrap .hideS{display:none}
+ table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1)}td{border:0;padding:4px 0}
+ #pubStatus{flex-basis:100%}}
+</style>
+</head>
+<body>
+
+<!-- Sign-in: real server auth only. No dashboard is shown until
+     GET /api/admin/me confirms role = "admin". -->
+<div id="auth">
+  <div class="card authbox">
+    <div class="logo">CJ</div>
+    <h1 style="font-size:1.9rem">CLIPP<span class="grad">JET</span> Admin</h1>
+    <p class="muted">Sign in with your admin account. This admin controls everything on the CLIPPJET front-end: prices, free tries, services, ads, announcement and maintenance.</p>
+    <div id="authBody">
+      <div class="spin" aria-hidden="true"></div>
+      <p class="muted small">Checking your admin session…</p>
+    </div>
+    <p class="small muted" style="margin-top:16px"><a href="index.html">← Back to CLIPPJET site</a></p>
+  </div>
+</div>
+
+<div id="app">
+<header>
+ <div class="hwrap">
+  <div class="hlogo">CJ</div>
+  <div style="flex:1;min-width:0"><strong style="font-family:Poppins">CLIPP<span class="grad">JET</span> Admin</strong>
+  <div class="small muted hideS" id="adminWho">Front-end control room</div></div>
+  <span class="pill green">ADMIN</span>
+  <a class="btn2 hideS" href="index.html">← Site</a>
+  <button class="btn2" id="signOutBtn">Sign out</button>
+ </div>
+ <div class="pubbar">
+  <span id="pubStatus" role="status">Loading settings from server…</span>
+  <button class="btn2 mini" id="exportBtn">Export settings JSON</button>
+  <button class="btn2 mini" id="importBtn">Import settings JSON</button>
+  <input type="file" id="importFile" accept="application/json,.json" hidden aria-label="Import settings JSON file">
+  <button class="btn2 mini danger" id="resetBtn">Reset to defaults</button>
+  <button class="btn mini" id="publishBtn">Publish to front-end</button>
+ </div>
+</header>
+<div class="layout">
+<aside id="sideNav" aria-label="Admin sections"></aside>
+<main id="main"></main>
+</div>
+<nav id="bottomnav" aria-label="Admin"></nav>
+</div>
+
+<div id="overlay"><div class="card modal" id="modalBox" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var toastT;
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},3400)}
+function money(n){return "$"+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function download(name,text,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type||"text/plain"}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+function csv(rows){return rows.map(function(r){return r.map(function(c){return '"'+String(c==null?"":c).replace(/"/g,'""')+'"'}).join(",")}).join("\n")}
+
+/* ================= API client (same-origin, cookies, CSRF) ================= */
+var csrfToken=null;
+function cookieVal(names){
+ var parts=document.cookie?document.cookie.split(";"):[];
+ for(var i=0;i<parts.length;i++){var kv=parts[i].trim().split("=");
+  if(names.indexOf(kv[0])>-1)return decodeURIComponent(kv.slice(1).join("="));}
+ return null;
+}
+function api(path,opts){
+ opts=opts||{};
+ var method=(opts.method||"GET").toUpperCase();
+ var headers={"Accept":"application/json"};
+ var init={method:method,credentials:"include",headers:headers};
+ if(opts.body!==undefined){headers["Content-Type"]="application/json";init.body=JSON.stringify(opts.body);}
+ if(method!=="GET"&&method!=="HEAD"){
+  var tok=csrfToken||cookieVal(["csrf_token","_csrf","xsrf-token","XSRF-TOKEN","csrfToken"]);
+  if(tok)headers["X-CSRF-Token"]=tok;
+ }
+ return fetch(path,init).then(function(res){
+  return res.text().then(function(text){
+   var data=null;try{data=text?JSON.parse(text):null}catch(e){}
+   if(data&&(data.csrfToken||data.csrf_token))csrfToken=data.csrfToken||data.csrf_token;
+   if(!res.ok){
+    var msg=(data&&(data.message||data.error))||("Server error ("+res.status+"). Please try again.");
+    var err=new Error(msg);err.status=res.status;err.data=data;throw err;
+   }
+   return data;
+  });
+ },function(){
+  var err=new Error("Cannot reach the CLIPPJET server. Check the backend is running, then try again.");
+  err.status=0;throw err;
+ });
+}
+function unwrap(data,keys){
+ if(Array.isArray(data))return data;
+ if(data&&typeof data==="object"){for(var i=0;i<keys.length;i++)if(data[keys[i]]!==undefined)return data[keys[i]];}
+ return data;
+}
+
+/* =====================================================================
+   SETTINGS CONTRACT v1 — one settings object shared by admin + front.
+   Admin loads GET /api/settings and publishes the full object with
+   authenticated PUT /api/admin/settings. The front reads GET /api/settings,
+   so published prices and rules control the site for every user.
+   Settings only — never user coins / plan / tries balances.
+   Defaults match the CLIPPJET front defaults exactly.
+   ===================================================================== */
+var SVC_DEFAULTS=[
+["tiktok","TikTok No Watermark","Downloader","FREE TRY",3],["instagram","Instagram Reel / Video / Photo","Downloader","FREE TRY",3],
+["facebook","Facebook Video Downloader","Downloader","FREE TRY",3],["pinterest","Pinterest Video / Photo","Downloader","FREE TRY",3],
+["snapchat","Snapchat Downloader","Downloader","FREE TRY",3],["twitter","X / Twitter Downloader","Downloader","FREE TRY",3],
+["youtube","YouTube Shorts Downloader","Downloader","FREE TRY",3],["threads","Threads Downloader","Downloader","FREE TRY",3],
+["reddit","Reddit Video Downloader","Downloader","FREE TRY",3],["bulk","Bulk Download ZIP","Downloader","PREMIUM",20],
+["thumbnail","Thumbnail Downloader HD","Downloader","FREE TRY",2],["dp","Profile Picture DP Downloader","Downloader","FREE TRY",2],
+["rm-watermark","Remove Watermark","Video","COIN",10],["compress-v","Compress Video","Video","FREE TRY",3],
+["trim","Trim / Cut Video","Video","FREE TRY",3],["resize-v","Resize 9:16 Blur Fill","Video","FREE TRY",3],
+["speed","Speed Changer","Video","FREE TRY",3],["addtext-v","Add Text to Video","Video","FREE TRY",3],
+["addwm-v","Add Watermark","Video","FREE TRY",3],["v2gif","Video to GIF","Video","FREE TRY",3],
+["gif2v","GIF to Video","Video","FREE TRY",3],["frames","Extract Frames","Video","FREE TRY",3],
+["convert-v","Convert MP4 / MOV / WEBM","Video","FREE TRY",3],["enhance-v","Enhance Video HD","Video","PREMIUM",12],
+["v2mp3","Video to MP3","Audio","FREE TRY",3],["extract-a","Extract Audio","Audio","FREE TRY",3],
+["remove-voice","Remove Voice","Audio","COIN",10],["separate","Separate Voice / Instrument","Audio","COIN",15],
+["karaoke","Instrument Only Karaoke","Audio","COIN",12],["mp3cutter","MP3 Cutter / Ringtone","Audio","FREE TRY",3],
+["voice-changer","Voice Changer","Audio","FREE TRY",3],["song-finder","Song Finder","Audio","FREE TRY",2],
+["lyrics","Lyrics Finder","Audio","FREE TRY",2],["rm-bg","Remove Background","Photo","COIN",5],
+["rm-object","Remove Object / Person","Photo","COIN",8],["enhance-p","AI Enhance Blurry to HD","Photo","COIN",8],
+["restore","Old Photo Restore","Photo","COIN",8],["compress-p","Compress Photo","Photo","FREE TRY",2],
+["resize-p","Resize Photo","Photo","FREE TRY",2],["convert-p","Convert JPG / PNG / WEBP","Photo","FREE TRY",2],
+["addtext-p","Add Text to Photo","Photo","FREE TRY",2],["voice-clone","Voice Clone","AI","COIN",20],
+["tts","Text to Voice","AI","COIN",10],["stt","Speech to Text","AI","COIN",8],
+["subtitles","Auto Subtitles","AI","COIN",8],["sub-translate","Subtitle Translator","AI","COIN",6]
+];
+var PREM_FEATURES=["No ads","HD 720p / 1080p / Original","No watermark","Bulk Download ZIP","Long videos & big files","Priority support"];
+function defaultSettings(){return{
+ version:1,updatedAt:null,
+ site:{name:"CLIPPJET",tagline:"Download, save, enjoy.",supportEmail:"support@clippjet.example",
+  announcement:"",announcementOn:false,maintenance:false,registrationOpen:true,autoLogoutMinutes:2,
+  heroHeadline:"Download anything. Create everything.",
+  heroSubtext:"Paste a link or upload a file. TikTok, Instagram, Facebook, Pinterest & more — plus video, audio, photo and AI tools that run right in your browser."},
+ plans:[
+  {id:"free",enabled:true,name:"Free",priceUsd:0,durationDays:0,bonusCoins:0,badge:"With ads",features:["With ads","3 free tries / 24h","SD 360p/480p + watermark","Max 3 minutes · 50MB"]},
+  {id:"d7",enabled:true,name:"7 Days",priceUsd:4.99,durationDays:7,bonusCoins:50,badge:"Try Premium",features:PREM_FEATURES.slice()},
+  {id:"m1",enabled:true,name:"1 Month",priceUsd:9.99,durationDays:30,bonusCoins:250,badge:"Most Popular",features:PREM_FEATURES.slice()},
+  {id:"m6",enabled:true,name:"6 Months",priceUsd:39.99,durationDays:180,bonusCoins:1500,badge:"Best Value",features:PREM_FEATURES.slice()},
+  {id:"y1",enabled:true,name:"1 Year",priceUsd:69.99,durationDays:365,bonusCoins:3500,badge:"Save Big",features:PREM_FEATURES.slice()}],
+ coinPacks:[
+  {id:"c100",enabled:true,coins:100,bonusCoins:0,priceUsd:2.99},{id:"c300",enabled:true,coins:300,bonusCoins:0,priceUsd:7.99},
+  {id:"c1000",enabled:true,coins:1000,bonusCoins:0,priceUsd:19.99},{id:"c3000",enabled:true,coins:3000,bonusCoins:0,priceUsd:49.99}],
+ coinCosts:{voicePer100Chars:10,separateVoice:15,removeWatermark:10,subtitles:8,speechToText:8,removeBackground:5,basic:3},
+ freeTries:{count:3,resetHours:24,maxDurationMinutes:3,maxFileMb:50,maxQuality:"480p",
+  watermarkOn:true,watermarkText:"CLIPPJET",watermarkOpacity:70,rewardedAdBonusTries:1},
+ referral:{coins:5,tries:2},
+ services:SVC_DEFAULTS.map(function(a){return{id:a[0],name:a[1],category:a[2],enabled:true,access:a[3],coinCost:a[4],freeTryEligible:a[3]==="FREE TRY"}}),
+ ads:{master:true,top:{on:true,code:""},inFeed:{on:true,code:""},sticky:{on:true,code:""},interstitial:{on:true,code:""},rewarded:{on:true,code:""}},
+ nowpayments:{mode:"sandbox",ipnUrl:"https://your-server.example.com/api/nowpayments/ipn",
+  successUrl:"https://clippjet.app/payment/success",cancelUrl:"https://clippjet.app/payment/cancel",
+  minimumUsd:0,currencies:{"USDT TRC20":true,"USDT BEP20":true,"USDT ERC20":true,"BTC":true,"ETH":true,"BNB":true,"SOL":true,"LTC":true,"TRX":true}},
+ storage:{b2:{bucket:"clippjet-fundamental",endpoint:"https://s3.us-west-004.backblazeb2.com",keyId:""},
+  extraction:{endpoint:"https://your-worker.workers.dev/api/extract"},
+  fish:{endpoint:"https://api.fish.audio/v1/tts",model:"s3-pro-free"}}
+}}
+function mergeSettings(base,over){
+ if(!over||typeof over!=="object")return base;
+ Object.keys(over).forEach(function(k){
+  var v=over[k];
+  if(Array.isArray(v)&&Array.isArray(base[k])){
+   v.forEach(function(item){
+    if(item&&item.id){var hit=base[k].filter(function(x){return x.id===item.id})[0];
+     if(hit)mergeSettings(hit,item);else base[k].push(clone(item));}
+   });
+  }else if(v&&typeof v==="object"&&base[k]&&typeof base[k]==="object"){mergeSettings(base[k],v);}
+  else if(v!==undefined){base[k]=v;}
+ });
+ base.version=1;return base;
+}
+var SETTINGS=defaultSettings();
+var settingsLoaded=false,dirty=false,current="overview";
+var DATA={me:null,stats:null,users:[],payments:[],integrations:null,
+ errors:{stats:null,users:null,payments:null,settings:null,integrations:null}};
+function setStatus(msg,kind){
+ var el=$("#pubStatus");if(!el)return;
+ el.innerHTML='<span class="pill '+(kind==="ok"?"green":kind==="warn"?"amber":kind==="err"?"pink":"grey")+'">'+
+  (kind==="ok"?"✓ PUBLISHED":kind==="warn"?"● UNSAVED":kind==="err"?"⚠ ERROR":"SETTINGS")+'</span> '+esc(msg);
+}
+function markDirty(){if(!dirty){dirty=true;setStatus("Unsaved changes — tap “Publish to front-end” to update the site for all users.","warn")}}
+function getPath(p){return p.split(".").reduce(function(o,k){return o==null?o:o[k]},SETTINGS)}
+function setPath(p,v){var a=p.split("."),last=a.pop();a.reduce(function(o,k){return o[k]},SETTINGS)[last]=v}
+
+/* ================= Shared UI bits ================= */
+var NAV=[["overview","Overview","▦"],["users","Users","◉"],["payments","Payments","⬢"],
+ ["plans","Plans & Coins","◆"],["services","Services","✦"],["ads","Ads","▣"],
+ ["nowpayments","NOWPayments","⬣"],["storage","Storage & API","▤"],["settings","Site Settings","⚙"]];
+function buildNav(){
+ $("#sideNav").innerHTML=NAV.map(function(n){return '<button class="navbtn'+(n[0]===current?" active":"")+'" data-nav="'+n[0]+'"><span class="ic">'+n[2]+'</span>'+n[1]+'</button>'}).join("")
+  +'<div class="card" style="margin-top:14px;padding:16px"><strong class="small">Admin controls the front</strong><p class="small muted">Every price, free-try rule, service, ad and announcement you publish here is what users see on CLIPPJET.</p><a href="index.html">← Back to CLIPPJET site</a></div>';
+ $("#bottomnav").innerHTML=NAV.slice(0,4).map(function(n){return '<button class="bn'+(n[0]===current?" active":"")+'" data-nav="'+n[0]+'"><span>'+n[2]+'</span>'+n[1].split(" ")[0]+'</button>'}).join("")
+  +'<button class="bn" id="moreBtn"><span>☰</span>More</button>';
+ $$("[data-nav]").forEach(function(b){b.onclick=function(){go(b.getAttribute("data-nav"))}});
+ var mb=$("#moreBtn");if(mb)mb.onclick=function(){
+  openModal('<h3 style="margin-bottom:14px">All admin sections</h3><div class="grid g2">'
+   +NAV.map(function(n){return '<button class="btn2" data-go="'+n[0]+'" style="justify-content:flex-start">'+n[2]+"  "+n[1]+'</button>'}).join("")
+   +'</div><button class="btn2" style="width:100%;margin-top:14px" data-close>Close</button>');
+  $$("[data-go]").forEach(function(b){b.onclick=function(){closeModal();go(b.getAttribute("data-go"))}});
+ };
+}
+function go(id){current=id;$$(".section").forEach(function(s){s.classList.toggle("active",s.id==="sec-"+id)});buildNav();window.scrollTo({top:0,behavior:"smooth"})}
+function openModal(html){$("#modalBox").innerHTML=html;$("#overlay").style.display="grid";
+ $$("[data-close]").forEach(function(b){b.onclick=closeModal});}
+function closeModal(){$("#overlay").style.display="none"}
+$("#overlay").addEventListener("click",function(e){if(e.target===this)closeModal()});
+function shead(t,sub,right){return '<div class="shead"><div><h2>'+t+'</h2><p class="muted" style="margin:4px 0 0">'+sub+'</p></div><div class="row">'+(right||"")+'</div></div>'}
+function sw(path,label){return '<button class="switch" data-path="'+path+'" role="switch" aria-checked="'+(!!getPath(path))+'" aria-label="'+esc(label||path)+'"></button>'}
+function field(label,id,val,type,extra){return '<div><label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+(type||"text")+'" value="'+esc(val==null?"":val)+'" '+(extra||"")+'></div>'}
+function errBox(key){return DATA.errors[key]?'<div class="errbox small"><strong>Could not load from server.</strong> '+esc(DATA.errors[key])+' <button class="btn2 mini" data-retry="'+key+'" style="margin-left:8px">Retry</button></div>':""}
+function statusPill(s){var m={finished:"green",approved:"green",active:"green",confirming:"amber",waiting:"amber",sending:"amber",confirmed:"",failed:"pink",refunded:"grey",expired:"grey",banned:"pink",rejected:"pink"};
+ return '<span class="pill '+(m[String(s).toLowerCase()]||"grey")+'">'+esc(s)+'</span>'}
+function integStatus(){
+ var d=DATA.integrations;if(!d)return null;
+ function pick(obj,names){if(!obj)return undefined;for(var i=0;i<names.length;i++)if(obj[names[i]]!==undefined)return obj[names[i]];return undefined}
+ function conf(v){if(v===undefined||v===null)return null;
+  if(typeof v==="boolean")return v;
+  if(typeof v==="object")return !!(v.configured||v.connected||v.ok||v.set);
+  return /^(configured|connected|ok|live|set|true)$/i.test(String(v));}
+ var np=d.nowpayments||{},b2=d.b2||d.backblaze||{},ex=d.extraction||{},fish=d.fish||d.fishAudio||{};
+ return [
+  ["NOWPayments API key",conf(pick(np,["apiKeyConfigured","apiKey","api_key_configured"]))],
+  ["NOWPayments IPN secret",conf(pick(np,["ipnSecretConfigured","ipnSecret","ipn_secret_configured"]))],
+  ["Backblaze B2 application key",conf(pick(b2,["applicationKeyConfigured","configured","connected","applicationKey"]))],
+  ["Extraction API",conf(pick(ex,["configured","connected","ok"]))],
+  ["Fish Audio API key",conf(pick(fish,["apiKeyConfigured","configured","connected","apiKey"]))]
+ ];
+}
+function integRows(){
+ var rows=integStatus();
+ if(DATA.errors.integrations)return '<div class="empty">Integration status unavailable.<br><span class="small">'+esc(DATA.errors.integrations)+'</span></div>';
+ if(!rows)return '<div class="empty">Loading integration status from server…</div>';
+ return rows.map(function(r){
+  return '<div class="item"><span>'+r[0]+'</span>'+(r[1]===null?'<span class="pill grey">Not reported by server</span>'
+   :r[1]?'<span class="pill green">Configured on server</span>':'<span class="pill amber">Not configured</span>')+'</div>'}).join("")
+  +'<p class="small muted">Secrets live only on the server. They are never entered or shown in this browser.</p>';
+}
+
+/* ================= Sections ================= */
+function secOverview(){
+ var st=DATA.stats||{};
+ function num(keys,fmt){for(var i=0;i<keys.length;i++)if(st[keys[i]]!==undefined&&st[keys[i]]!==null)
+   return fmt?fmt(st[keys[i]]):Number(st[keys[i]]).toLocaleString();return "—"}
+ var signups=st.signupsByDay||st.signups||st.newSignups||null;
+ var chart;
+ if(Array.isArray(signups)&&signups.length){
+  var vals=signups.map(function(d){return{label:d.day||d.label||d.date||"",count:Number(d.count||d.value||0)}});
+  var max=Math.max.apply(null,vals.map(function(v){return v.count}).concat([1]));
+  chart='<div style="display:flex;gap:8px;margin-top:16px">'+vals.map(function(v){
+   var h=Math.max(4,Math.round(v.count/max*130));
+   return '<div style="flex:1;text-align:center"><div class="small muted">'+v.count+'</div><div style="height:140px;display:flex;align-items:flex-end;justify-content:center"><div style="width:70%;max-width:44px;height:'+h+'px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#00E5FF,#7C3AED,#FF2E93)"></div></div><div class="small muted" style="margin-top:6px">'+esc(v.label)+'</div></div>'}).join("")+'</div>';
+ }else chart='<div class="empty">No signup data returned by the server yet.</div>';
+ var activity=st.recentActivity||st.activity||null;
+ var actHtml=Array.isArray(activity)&&activity.length
+  ?activity.map(function(a){return '<div class="item"><span>'+esc(a.message||a.text||a.m||"")+'</span><span class="pill grey">'+esc(a.time||a.at||a.date||"")+'</span></div>'}).join("")
+  :'<div class="empty">No recent activity returned by the server yet.</div>';
+ var ft=SETTINGS.freeTries;
+ return '<section class="section" id="sec-overview">'
+ +shead("Overview","Real CLIPPJET numbers from your server.",
+   '<button class="btn2" id="ovRefresh">Refresh data</button><button class="btn" data-jump="plans">Change prices</button>')
+ +errBox("stats")
+ +'<div class="card control"><div class="spread"><h3>Front-end control — you run the whole site from here</h3><span class="pill green">Publish = live for all users</span></div>'
+ +'<p class="muted small">Change anything below, then tap <strong style="color:#fff">Publish to front-end</strong>. The server saves it and the CLIPPJET front-end reads it, so users immediately see your new prices and rules.</p>'
+ +'<div class="ctlgrid">'
+ +[["Prices","Plan prices, coin-pack prices and every coin cost."],
+    ["Free tries",ft.count+" free tries every "+ft.resetHours+"h · max "+ft.maxQuality+" · "+ft.maxDurationMinutes+" min · "+ft.maxFileMb+"MB"+(ft.watermarkOn?" · watermark on":" · watermark off")+"."],
+    ["Services","Turn any of the 46 services on/off, set FREE TRY / COIN / PREMIUM and its coin price."],
+    ["Ads","Master switch, every slot and ad code. Premium users see no ads."],
+    ["Announcement & hero","Banner text, hero headline and subtext on the home page."],
+    ["Access","Maintenance mode, registration open/closed, referral rewards."]]
+   .map(function(c){return '<div><strong>'+c[0]+'</strong><div class="small muted" style="margin-top:4px">'+esc(c[1])+'</div></div>'}).join("")
+ +'</div>'
+ +'<div class="notice small"><strong class="warn">Not everything is free.</strong> Only the limited free tries are free — small jobs, SD quality, with watermark. HD 720p/1080p, no-watermark, bulk download, long videos, big files and Premium/coin services stay locked until the user pays with coins or Premium. You control those locks in Plans &amp; Coins and Services.</div>'
+ +'<div class="row" style="margin-top:16px">'
+ +[["plans","Prices & free tries"],["services","Services & locks"],["ads","Ads"],["settings","Announcement & access"],["nowpayments","NOWPayments"]]
+   .map(function(b){return '<button class="btn2 mini" data-jump="'+b[0]+'">'+b[1]+'</button>'}).join("")
+ +'</div></div>'
+ +'<div class="grid g4" style="margin-top:16px">'
+ +[["Total users",num(["totalUsers","users","userCount"])],
+    ["Premium subscribers",num(["premiumSubscribers","subscribers","premiumUsers"])],
+    ["Crypto revenue (30d)",num(["revenue30d","cryptoRevenue","revenue"],money)],
+    ["Coins in wallets",num(["coinsInWallets","totalCoins","coins"])]]
+   .map(function(k){return '<div class="card kpi"><span class="pill">'+k[0]+'</span><div class="num">'+k[1]+'</div></div>'}).join("")
+ +'</div><div class="grid g2" style="margin-top:16px">'
+ +'<div class="card"><div class="spread"><h3>New signups</h3><span class="pill grey">From server</span></div>'+chart+'</div>'
+ +'<div class="card"><h3>Integrations</h3><div id="integOverview">'+integRows()+'</div></div>'
+ +'</div><div class="card" style="margin-top:16px"><h3>Recent activity</h3>'+actHtml+'</div>'
+ +'</section>';
+}
+
+function normUser(u){return{
+ id:u.id||u.userId||u._id,name:u.name||u.fullName||u.email||"User",email:u.email||"",
+ plan:u.plan||(u.isPremium||u.premium?"Premium":"Free"),
+ coins:Number(u.coins||0),tries:(u.triesLeft!==undefined?u.triesLeft:(u.freeTriesLeft!==undefined?u.freeTriesLeft:u.tries)),
+ status:u.status||(u.banned?"Banned":"Active"),
+ joined:u.joined||u.createdAt||u.created_at||""}}
+function secUsers(){
+ return '<section class="section" id="sec-users">'
+ +shead("Users","Real registered CLIPPJET users from your server.",
+   '<button class="btn2" id="usersRefresh">Refresh</button><button class="btn2" id="usersCsv">Export CSV</button><button class="btn" id="addUser">+ Add user</button>')
+ +errBox("users")
+ +'<div class="toolbar"><input id="userSearch" placeholder="Search name or email…" aria-label="Search users">'
+ +'<select id="userPlan" aria-label="Filter by plan"><option value="">All plans</option><option>Free</option><option>Premium</option></select>'
+ +'<select id="userStatus" aria-label="Filter by status"><option value="">All status</option><option>Active</option><option>Banned</option></select>'
+ +'<button class="btn2" id="userReset">Reset filters</button></div>'
+ +'<div class="card"><div id="userList"></div></div></section>';
+}
+function renderUsers(){
+ var el=$("#userList");if(!el)return;
+ if(DATA.errors.users){el.innerHTML='<div class="empty"><h3>Users unavailable</h3><p>'+esc(DATA.errors.users)+'</p></div>';return}
+ var q=($("#userSearch").value||"").toLowerCase(),plan=$("#userPlan").value,st=$("#userStatus").value;
+ var list=DATA.users.map(normUser).filter(function(u){
+  return(!q||(u.name+" "+u.email).toLowerCase().indexOf(q)>-1)&&(!plan||u.plan===plan)&&(!st||u.status===st)});
+ if(!DATA.users.length){el.innerHTML='<div class="empty"><h3>No users yet</h3><p>When people register on CLIPPJET, they will appear here.</p></div>';return}
+ if(!list.length){el.innerHTML='<div class="empty"><h3>No users match</h3><p>Try a different search or clear the filters.</p></div>';return}
+ el.innerHTML=list.map(function(u){
+  return '<div class="item"><div class="row" style="min-width:230px"><div class="avatar">'+esc(String(u.name).charAt(0).toUpperCase())+'</div><div><strong>'+esc(u.name)+'</strong> '
+  +(u.plan==="Premium"?'<span class="pill pink">PREMIUM</span>':'<span class="pill grey">FREE</span>')
+  +(u.status==="Banned"?' <span class="pill amber">BANNED</span>':"")
+  +'<div class="small muted">'+esc(u.email)+(u.joined?' · joined '+esc(u.joined):"")+'</div>'
+  +'<div class="small muted">◉ '+u.coins+' coins'+(u.tries!==undefined&&u.tries!==null?' · '+u.tries+'/'+SETTINGS.freeTries.count+' free tries left':"")+'</div></div></div>'
+  +'<div class="row">'
+  +'<button class="btn2 mini" data-u="coins" data-id="'+esc(u.id)+'">+ Coins</button>'
+  +'<button class="btn2 mini" data-u="tries" data-id="'+esc(u.id)+'">Reset tries</button>'
+  +(u.plan==="Premium"?"":'<button class="btn2 mini" data-u="premium" data-id="'+esc(u.id)+'">Activate Premium</button>')
+  +'<button class="btn2 mini" data-u="ban" data-id="'+esc(u.id)+'">'+(u.status==="Banned"?"Unban":"Ban")+'</button>'
+  +'<button class="btn2 mini danger" data-u="del" data-id="'+esc(u.id)+'">Delete</button>'
+  +'</div></div>'}).join("");
+ $$("[data-u]",el).forEach(function(b){b.onclick=function(){userAction(b.getAttribute("data-u"),b.getAttribute("data-id"),b)}});
+}
+function findUser(id){return DATA.users.map(normUser).filter(function(u){return String(u.id)===String(id)})[0]}
+function userAction(act,id,btn){
+ var u=findUser(id);if(!u)return;
+ function run(promise,okMsg){btn.disabled=true;
+  promise.then(function(){closeModal();toast(okMsg);return loadUsers();})
+  .catch(function(e){btn.disabled=false;toast(e.message);});}
+ if(act==="coins"){
+  openModal('<h3>Add coins to '+esc(u.name)+'</h3><p class="muted small">Current balance: '+u.coins+' coins.</p>'
+  +'<label for="coinAmt">Coins to add</label><input id="coinAmt" type="number" min="1" value="50"><p class="err" id="coinErr"></p>'
+  +'<div class="row"><button class="btn" id="coinGo" style="flex:1">Add coins</button><button class="btn2" data-close>Cancel</button></div>');
+  $("#coinGo").onclick=function(){var v=parseInt($("#coinAmt").value,10);
+   if(!v||v<1){$("#coinErr").textContent="Enter a number of coins, 1 or more.";return}
+   run(api("/api/admin/users/"+encodeURIComponent(id)+"/coins",{method:"POST",body:{amount:v}}),
+       v+" coins added to "+u.name+".");};
+ }
+ if(act==="tries")run(api("/api/admin/users/"+encodeURIComponent(id)+"/reset-tries",{method:"POST",body:{}}),
+  "Free tries reset for "+u.name+".");
+ if(act==="premium"){
+  var paid=SETTINGS.plans.filter(function(p){return p.id!=="free"&&p.enabled});
+  openModal('<h3>Activate Premium for '+esc(u.name)+'</h3><p class="muted small">Choose the plan to activate on the server.</p>'
+  +'<label for="premPlan">Plan</label><select id="premPlan">'
+  +paid.map(function(p){return '<option value="'+esc(p.id)+'">'+esc(p.name)+' — '+money(p.priceUsd)+' · '+p.durationDays+' days</option>'}).join("")
+  +'</select><div class="row" style="margin-top:14px"><button class="btn" id="premGo" style="flex:1">Activate Premium</button><button class="btn2" data-close>Cancel</button></div>');
+  $("#premGo").onclick=function(){var pid=$("#premPlan").value;
+   run(api("/api/admin/users/"+encodeURIComponent(id)+"/activate-plan",{method:"POST",body:{planId:pid,plan:"Premium"}}),
+       "Premium activated for "+u.name+".");};
+ }
+ if(act==="ban"){var banned=u.status!=="Banned";
+  run(api("/api/admin/users/"+encodeURIComponent(id),{method:"PATCH",body:{status:banned?"Banned":"Active",banned:banned}}),
+      u.name+" is now "+(banned?"banned":"active")+".");}
+ if(act==="del"){
+  openModal('<h3>Delete '+esc(u.name)+'?</h3><p class="muted">This deletes the user on the server, including their account record and any stored voice samples.</p>'
+  +'<div class="row"><button class="btn" id="delGo" style="flex:1">Yes, delete</button><button class="btn2" data-close>Cancel</button></div>');
+  $("#delGo").onclick=function(){run(api("/api/admin/users/"+encodeURIComponent(id),{method:"DELETE"}),u.name+" deleted.");};
+ }
+}
+
+function normPay(p){return{
+ id:p.id||p.paymentId||p.payment_id||p.orderId||p.order_id,
+ order:p.orderId||p.order_id||p.order||p.id||"—",
+ invoice:p.invoiceId||p.invoice_id||"—",pay:p.paymentId||p.payment_id||p.id||"—",
+ user:p.userEmail||p.email||p.user||"",item:p.item||p.description||p.planName||"",
+ amount:Number(p.amountUsd!==undefined?p.amountUsd:(p.usd!==undefined?p.usd:(p.amount||0))),
+ coin:p.payCurrency||p.pay_currency||p.coin||p.currency||"",
+ status:p.status||p.paymentStatus||p.payment_status||"waiting",
+ date:p.date||p.createdAt||p.created_at||""}}
+function secPayments(){
+ return '<section class="section" id="sec-payments">'
+ +shead("Payments","NOWPayments crypto orders from your server. Coins and Premium activate only on a verified IPN with status <strong>finished</strong>.",
+   '<button class="btn2" id="payRefresh">Refresh</button><button class="btn2" id="payCsv">Export CSV</button><button class="btn" data-jump="nowpayments">NOWPayments settings</button>')
+ +errBox("payments")
+ +'<div class="notice small" style="margin-bottom:16px"><strong class="warn">Manual approve / reject is an override only.</strong> Normal activation is automatic after NOWPayments sends a verified IPN to your server. Never activate from a browser success page alone.</div>'
+ +'<div class="toolbar"><input id="paySearch" placeholder="Search order, invoice, payment ID or email…" aria-label="Search payments">'
+ +'<select id="payStatus" aria-label="Filter by status"><option value="">All statuses</option><option>finished</option><option>confirming</option><option>waiting</option><option>failed</option><option>refunded</option></select>'
+ +'<select id="payCoin" aria-label="Filter by coin"><option value="">All coins</option>'
+ +Object.keys(SETTINGS.nowpayments.currencies).map(function(c){return '<option>'+esc(c)+'</option>'}).join("")+'</select>'
+ +'<button class="btn2" id="payReset">Reset filters</button></div>'
+ +'<div class="card"><div id="payList"></div></div></section>';
+}
+function renderPayments(){
+ var el=$("#payList");if(!el)return;
+ if(DATA.errors.payments){el.innerHTML='<div class="empty"><h3>Payments unavailable</h3><p>'+esc(DATA.errors.payments)+'</p></div>';return}
+ if(!DATA.payments.length){el.innerHTML='<div class="empty"><h3>No payments yet</h3><p>NOWPayments orders will appear here as users buy plans and coin packs.</p></div>';return}
+ var q=($("#paySearch").value||"").toLowerCase(),st=$("#payStatus").value,coin=$("#payCoin").value;
+ var list=DATA.payments.map(normPay).filter(function(p){
+  return(!q||(p.order+" "+p.invoice+" "+p.pay+" "+p.user).toLowerCase().indexOf(q)>-1)&&(!st||p.status===st)&&(!coin||p.coin===coin)});
+ if(!list.length){el.innerHTML='<div class="empty"><h3>No payments match</h3><p>Try a different search or clear the filters.</p></div>';return}
+ el.innerHTML='<table><thead><tr><th>Order</th><th>User / item</th><th>Amount</th><th>Status</th><th>Override</th></tr></thead><tbody>'
+ +list.map(function(p){return '<tr><td><strong>'+esc(p.order)+'</strong><div class="mono muted">invoice_id: '+esc(p.invoice)+'<br>payment_id: '+esc(p.pay)+'</div>'+(p.date?'<div class="small muted">'+esc(p.date)+'</div>':"")+'</td>'
+  +'<td>'+esc(p.user)+'<div class="small muted">'+esc(p.item)+'</div></td>'
+  +'<td><strong>'+money(p.amount)+'</strong><div class="small muted">'+esc(p.coin)+'</div></td>'
+  +'<td>'+statusPill(p.status)+'</td>'
+  +'<td><div class="row"><button class="btn2 mini" data-pay="approve" data-id="'+esc(p.id)+'">Approve</button>'
+  +'<button class="btn2 mini danger" data-pay="reject" data-id="'+esc(p.id)+'">Reject</button></div></td></tr>'}).join("")
+ +'</tbody></table>';
+ $$("[data-pay]",el).forEach(function(b){b.onclick=function(){
+  var action=b.getAttribute("data-pay"),id=b.getAttribute("data-id");b.disabled=true;
+  api("/api/admin/payments/"+encodeURIComponent(id)+"/"+action,{method:"POST",body:{}})
+   .then(function(){toast(action==="approve"?"Payment approved by override. Item activated on server.":"Payment rejected. Nothing was activated.");return loadPayments();})
+   .catch(function(e){b.disabled=false;toast(e.message);});
+ }});
+}
+
+function pubBtn(label){return '<button class="btn" data-publish>'+(label||"Save & publish to front-end")+'</button>'}
+function secPlans(){
+ var s=SETTINGS,ft=s.freeTries;
+ var costs=[["voicePer100Chars","Text to Voice (per 100 characters)"],["separateVoice","Separate Voice / Instrument"],
+  ["removeWatermark","Remove Watermark"],["subtitles","Auto Subtitles"],["speechToText","Speech to Text"],
+  ["removeBackground","Remove Background"],["basic","Basic service (free tries finished)"]];
+ return '<section class="section" id="sec-plans">'
+ +shead("Plans & Coins","You set every price here. Publish and the front-end charges exactly these amounts, paid in crypto through NOWPayments. Subscription coins expire with the plan.",pubBtn())
+ +'<div class="card"><h3>Subscription plans</h3><div class="grid g3" style="margin-top:16px">'
+ +s.plans.map(function(p,i){return '<div class="planbox"><div class="spread"><strong>'+esc(p.name)+'</strong>'+sw("plans."+i+".enabled","Enable "+p.name+" plan")+'</div>'
+  +field("Plan name","plan-"+i+"-name",p.name)
+  +'<div class="grid g2">'+field("Price (USD)","plan-"+i+"-price",p.priceUsd,"number",'step="0.01" min="0"')
+  +field("Duration (days)","plan-"+i+"-days",p.durationDays,"number",'min="0"')+'</div>'
+  +'<div class="grid g2">'+field("Bonus coins","plan-"+i+"-coins",p.bonusCoins,"number",'min="0"')
+  +field("Badge","plan-"+i+"-badge",p.badge)+'</div>'
+  +'<div><label for="plan-'+i+'-features">Features (one per line)</label><textarea id="plan-'+i+'-features" rows="4">'+esc((p.features||[]).join("\n"))+'</textarea></div>'
+  +'</div>'}).join("")
+ +'</div><div style="margin-top:16px">'+pubBtn("Publish plan prices")+'</div></div>'
+ +'<div class="grid g2" style="margin-top:16px">'
+ +'<div class="card"><h3>Coin packs</h3>'
+ +s.coinPacks.map(function(p,i){return '<div class="item"><div class="row"><strong>'+p.coins.toLocaleString()+' Coins</strong>'+sw("coinPacks."+i+".enabled","Enable "+p.coins+" coin pack")+'</div>'
+  +'<div class="grid g3" style="flex:1;min-width:260px">'
+  +field("Coins","pack-"+i+"-coins",p.coins,"number",'min="0"')
+  +field("Bonus","pack-"+i+"-bonus",p.bonusCoins,"number",'min="0"')
+  +field("Price (USD)","pack-"+i+"-price",p.priceUsd,"number",'step="0.01" min="0"')+'</div></div>'}).join("")
+ +'<div style="margin-top:14px">'+pubBtn("Publish coin packs")+'</div></div>'
+ +'<div class="card"><h3>Coin costs</h3><p class="small muted">Coins are deducted only after a service succeeds. These costs also drive the per-service prices in Services.</p>'
+ +costs.map(function(c){return '<div class="item"><span>'+c[1]+'</span><span style="width:120px"><input id="cc-'+c[0]+'" type="number" min="0" value="'+s.coinCosts[c[0]]+'" aria-label="'+esc(c[1])+' coin cost"></span></div>'}).join("")
+ +'<div style="margin-top:14px">'+pubBtn("Publish coin costs")+'</div></div></div>'
+ +'<div class="grid g2" style="margin-top:16px">'
+ +'<div class="card"><h3>Free tries — the only free part</h3><div class="grid g2" style="margin-top:14px">'
+ +field("Free tries per period","ft-count",ft.count,"number",'min="0"')
+ +field("Reset every (hours)","ft-hours",ft.resetHours,"number",'min="1"')
+ +'<div><label for="ft-quality">Free max quality</label><select id="ft-quality">'
+ +["360p","480p"].map(function(q){return '<option'+(q===ft.maxQuality?" selected":"")+'>'+q+'</option>'}).join("")+'</select></div>'
+ +field("Free max length (minutes)","ft-mins",ft.maxDurationMinutes,"number",'min="0"')
+ +field("Free max file size (MB)","ft-mb",ft.maxFileMb,"number",'min="0"')
+ +field("Rewarded ad bonus tries","ft-reward",ft.rewardedAdBonusTries,"number",'min="0"')
+ +'</div><p class="small muted">1 download or 1 small tool = 1 try. HD, no-watermark, bulk, long and big jobs stay Premium/coin only and never consume a free try. When tries finish: watch an ad, buy coins, upgrade, or wait for the reset.</p>'
+ +pubBtn("Publish free-tries rules")+'</div>'
+ +'<div class="card"><h3>Watermark on free results</h3>'
+ +'<div class="item"><span>Burn logo on free video / photo / GIF</span>'+sw("freeTries.watermarkOn","Watermark on free results")+'</div>'
+ +'<div class="grid g2" style="margin-top:12px">'+field("Watermark text","ft-wmtext",ft.watermarkText)
+ +field("Opacity (%)","ft-wmopacity",ft.watermarkOpacity,"number",'min="0" max="100"')+'</div>'
+ +'<div class="adprev" style="height:110px;margin-top:14px">Free result preview<br><strong class="grad" style="font-size:1.3rem" id="wmPreview">'+esc(ft.watermarkText)+'</strong></div>'
+ +'<div style="margin-top:14px">'+pubBtn("Publish watermark")+'</div></div></div></section>';
+}
+
+function secServices(){
+ return '<section class="section" id="sec-services">'
+ +shead("Services","All 46 CLIPPJET services. Pause one, change FREE TRY / COIN / PREMIUM, set its coin price, or control free-try eligibility — then publish.",
+   '<span class="pill" id="svcCount"></span>'+pubBtn("Publish services"))
+ +'<div class="notice small" style="margin-bottom:16px">Only <strong>FREE TRY</strong> services with free-try eligibility on can use a free try, and only for small SD jobs with watermark. <strong>COIN</strong> and <strong>PREMIUM</strong> services are never free.</div>'
+ +'<div class="toolbar"><input id="svcSearch" placeholder="Search services…" aria-label="Search services">'
+ +'<select id="svcCat" aria-label="Filter by category"><option value="">All categories</option>'
+ +["Downloader","Video","Audio","Photo","AI"].map(function(c){return '<option>'+c+'</option>'}).join("")+'</select>'
+ +'<select id="svcState" aria-label="Filter by state"><option value="">Live + paused</option><option value="on">Live only</option><option value="off">Paused only</option></select>'
+ +'<button class="btn2" id="svcReset">Reset filters</button></div>'
+ +'<div class="card"><div id="svcList"></div></div></section>';
+}
+function renderServices(){
+ var el=$("#svcList");if(!el)return;
+ var q=($("#svcSearch").value||"").toLowerCase(),cat=$("#svcCat").value,st=$("#svcState").value;
+ var list=SETTINGS.services.map(function(s,i){return{s:s,i:i}}).filter(function(x){
+  return(!q||x.s.name.toLowerCase().indexOf(q)>-1)&&(!cat||x.s.category===cat)&&(!st||(st==="on")===!!x.s.enabled)});
+ $("#svcCount").textContent=SETTINGS.services.filter(function(s){return s.enabled}).length+" / "+SETTINGS.services.length+" live";
+ if(!list.length){el.innerHTML='<div class="empty"><h3>No services match</h3><p>Try a different search or category.</p></div>';return}
+ var lastCat="";
+ el.innerHTML=list.map(function(x){var s=x.s,i=x.i;
+  var head=s.category!==lastCat?'<h3 style="margin:18px 0 4px" class="grad">'+esc(s.category)+'</h3>':"";lastCat=s.category;
+  return head+'<div class="item"><div style="min-width:210px;flex:1"><strong>'+esc(s.name)+'</strong> '
+  +(s.enabled?'<span class="pill green">LIVE</span>':'<span class="pill amber">PAUSED</span>')
+  +'<div class="small muted">'+esc(s.category)+' · <span class="mono">'+esc(s.id)+'</span></div></div>'
+  +'<div class="row">'
+  +'<label style="margin:0">Access <select data-svc-access="'+i+'" style="width:132px;min-height:40px" aria-label="Access for '+esc(s.name)+'">'
+  +["FREE TRY","COIN","PREMIUM"].map(function(b){return '<option'+(b===s.access?" selected":"")+'>'+b+'</option>'}).join("")+'</select></label>'
+  +'<label style="margin:0">Coins <input data-svc-coins="'+i+'" type="number" min="0" value="'+s.coinCost+'" style="width:84px;min-height:40px" aria-label="Coin price for '+esc(s.name)+'"></label>'
+  +'<span class="small muted">Free-try<br>eligible</span>'+sw("services."+i+".freeTryEligible","Free-try eligible: "+s.name)
+  +'<span class="small muted">Live</span>'+sw("services."+i+".enabled","Live: "+s.name)
+  +'</div></div>'}).join("");
+ wireSwitches(el,function(){renderSvcCount()});
+ $$("[data-svc-access]",el).forEach(function(sel){sel.onchange=function(){
+  var s=SETTINGS.services[+sel.getAttribute("data-svc-access")];s.access=sel.value;
+  if(sel.value!=="FREE TRY")s.freeTryEligible=false;markDirty();renderServices();
+  toast(s.name+" is now "+sel.value+". Publish to apply.");}});
+ $$("[data-svc-coins]",el).forEach(function(inp){inp.onchange=function(){
+  var s=SETTINGS.services[+inp.getAttribute("data-svc-coins")];var v=parseInt(inp.value,10);
+  if(isNaN(v)||v<0){inp.value=s.coinCost;toast("Coin price must be 0 or more.");return}
+  s.coinCost=v;markDirty();toast(s.name+" now costs "+v+" coins. Publish to apply.");}});
+}
+function renderSvcCount(){var el=$("#svcCount");if(el)el.textContent=SETTINGS.services.filter(function(s){return s.enabled}).length+" / "+SETTINGS.services.length+" live"}
+
+function secAds(){
+ var slots=[["top","Top banner · 728×90","Shown under the header on free accounts.",90],
+  ["inFeed","In-feed cards · 300×250","Between service rows on Home and Tools.",170],
+  ["sticky","Bottom sticky · 320×50","Pinned above the bottom nav on mobile.",64],
+  ["interstitial","Interstitial before free result","Full-screen ad before a free download result is shown.",130],
+  ["rewarded","Rewarded ad · watch for bonus free tries","User watches an ad and earns the bonus tries set in Plans & Coins.",110]];
+ return '<section class="section" id="sec-ads">'
+ +shead("Ads","Free users see ads. Premium removes every slot. Publish to apply ad changes on the front-end.",pubBtn("Publish ad settings"))
+ +'<div class="card" style="margin-bottom:16px"><div class="spread"><div><h3>Ads master switch</h3><p class="small muted">Turn every ad slot on or off for free users.</p></div>'+sw("ads.master","Ads master switch")+'</div></div>'
+ +'<div class="grid g2">'
+ +slots.map(function(s){return '<div class="card"><div class="spread"><div><h3>'+s[1]+'</h3><p class="small muted">'+s[2]+'</p></div>'+sw("ads."+s[0]+".on",s[1])+'</div>'
+  +'<div class="adprev" style="height:'+s[3]+'px;margin-top:14px">Ad preview<br><span class="small">Remove Ads with Premium</span></div>'
+  +'<div style="margin-top:14px"><label for="adcode-'+s[0]+'">Ad network code slot</label>'
+  +'<textarea id="adcode-'+s[0]+'" rows="2" placeholder="Paste your ad network code here">'+esc(SETTINGS.ads[s[0]].code||"")+'</textarea></div></div>'}).join("")
+ +'</div></section>';
+}
+
+function secNow(){
+ var np=SETTINGS.nowpayments;
+ return '<section class="section" id="sec-nowpayments">'
+ +shead("NOWPayments","Crypto checkout by NOWPayments.io — the only payment platform on CLIPPJET. Publish to apply these settings on the front-end.",pubBtn("Publish NOWPayments settings"))
+ +errBox("integrations")
+ +'<div class="grid g2">'
+ +'<div class="card"><h3>Mode</h3><div class="seg" style="margin-top:14px" role="group" aria-label="NOWPayments mode">'
+ +'<button id="npSandbox" class="'+(np.mode!=="live"?"active":"")+'">Sandbox (test)</button>'
+ +'<button id="npLive" class="'+(np.mode==="live"?"active":"")+'">Live</button></div>'
+ +'<div class="item"><span>API base</span><span class="mono" id="npBase">'+(np.mode==="live"?"https://api.nowpayments.io/v1":"https://api-sandbox.nowpayments.io/v1")+'</span></div>'
+ +'<div id="integNow">'+integRows()+'</div>'
+ +'<div class="row" style="margin-top:12px"><button class="btn2" data-integ-refresh>Refresh server status</button>'+pubBtn("Publish")+'</div></div>'
+ +'<div class="card"><h3>Callback URLs & minimum</h3><div style="display:grid;gap:12px;margin-top:14px">'
+ +field("IPN callback URL (your server)","np-ipn",np.ipnUrl,"url")
+ +field("Success URL","np-success",np.successUrl,"url")
+ +field("Cancel URL","np-cancel",np.cancelUrl,"url")
+ +field("Minimum payment (USD, 0 = NOWPayments minimum only)","np-minimum",np.minimumUsd,"number",'step="0.01" min="0"')
+ +'</div><p class="small muted">Returning to the success page activates nothing. Activation happens only when your server verifies the IPN signature and <span class="mono">payment_status</span> is <strong>finished</strong>. Duplicate IPNs are ignored.</p></div>'
+ +'</div><div class="grid g2" style="margin-top:16px">'
+ +'<div class="card"><h3>Enabled currencies</h3>'
+ +Object.keys(np.currencies).map(function(c){return '<div class="item"><strong>'+esc(c)+'</strong>'+sw("nowpayments.currencies."+c,c+" enabled")+'</div>'}).join("")
+ +'<p class="small muted">Warn users: send only the selected coin on the selected network — wrong network means lost funds. NOWPayments sets the minimum payment and network fee per currency.</p></div>'
+ +'<div class="card"><h3>Payment status flow</h3>'
+ +[["waiting","Invoice created, waiting for payment"],["confirming","Payment seen, waiting for confirmations"],
+   ["confirmed","Confirmed on-chain"],["sending","Funds moving to your wallet"],
+   ["finished","Complete — activate coins / Premium"],["failed","Nothing activated"],
+   ["refunded","Nothing activated"],["expired","Nothing activated"]]
+  .map(function(s){return '<div class="item"><span>'+statusPill(s[0])+'</span><span class="muted small" style="flex:1;text-align:right">'+s[1]+'</span></div>'}).join("")
+ +'<div class="row" style="margin-top:14px"><button class="btn2" data-jump="payments">View real payments</button></div>'
+ +'</div></div></section>';
+}
+
+function secStorage(){
+ var st=SETTINGS.storage;
+ return '<section class="section" id="sec-storage">'
+ +shead("Storage & API","Backblaze B2 only — no Cloudflare R2. Secret keys stay on the server and are never entered here.",pubBtn("Publish storage & API settings"))
+ +errBox("integrations")
+ +'<div class="grid g2">'
+ +'<div class="card"><h3>Backblaze B2</h3><div style="display:grid;gap:12px;margin-top:14px">'
+ +field("Bucket name","b2-bucket",st.b2.bucket)
+ +field("S3 endpoint","b2-endpoint",st.b2.endpoint,"url")
+ +field("Key ID (public identifier)","b2-keyid",st.b2.keyId)
+ +'</div><div id="integStorage" style="margin-top:8px">'+integRows()+'</div>'
+ +'<div class="row" style="margin-top:12px"><button class="btn2" data-integ-refresh>Refresh server status</button>'+pubBtn("Publish B2 settings")+'</div>'
+ +'<p class="small muted" style="margin-top:14px">B2 is only for fundamental files: voice-clone samples, profile pictures, site logo/watermark and admin assets. User downloads and tool results are <strong>never</strong> saved to B2 or any server — they go straight to the user\'s phone. Deleting a voice auto-deletes its sample from B2.</p></div>'
+ +'<div class="card"><h3>Service APIs</h3><div style="display:grid;gap:12px;margin-top:14px">'
+ +field("Downloader extraction API endpoint","api-extract",st.extraction.endpoint,"url")
+ +field("Fish Audio endpoint","api-fish",st.fish.endpoint,"url")
+ +field("Fish Audio model","api-fishmodel",st.fish.model)
+ +'</div><div class="item"><span>Text to Voice pricing</span><span class="pill">'+SETTINGS.coinCosts.voicePer100Chars+' coins / 100 characters</span></div>'
+ +'<p class="small muted">Video/audio editing runs in the user\'s browser with FFmpeg.wasm; speech-to-text and background removal run in-browser with Transformers.js. Voice clone / text-to-voice and link extraction call your server.</p>'
+ +'<div class="row"><button class="btn2" data-integ-refresh>Refresh server status</button>'+pubBtn("Publish API settings")+'</div></div>'
+ +'</div></section>';
+}
+
+function secSettings(){
+ var s=SETTINGS.site;
+ return '<section class="section" id="sec-settings">'
+ +shead("Site Settings","Site name, hero text, announcement, access and referral rewards — all published to the front-end.",pubBtn("Publish site settings"))
+ +'<div class="grid g2">'
+ +'<div class="card"><h3>Site identity & hero</h3><div style="display:grid;gap:12px;margin-top:14px">'
+ +field("Site name","site-name",s.name)+field("Tagline","site-tagline",s.tagline)
+ +field("Support email","site-email",s.supportEmail,"email")
+ +field("Hero headline","site-hero",s.heroHeadline)
+ +'<div><label for="site-herosub">Hero subtext</label><textarea id="site-herosub" rows="3">'+esc(s.heroSubtext)+'</textarea></div>'
+ +'<div><label for="site-announce">Announcement banner text</label><textarea id="site-announce" rows="2" placeholder="e.g. New: Threads downloader is live!">'+esc(s.announcement)+'</textarea></div>'
+ +'</div><div class="item"><span>Show announcement banner</span>'+sw("site.announcementOn","Show announcement banner")+'</div>'
+ +'<div style="margin-top:12px">'+pubBtn("Publish identity & announcement")+'</div></div>'
+ +'<div class="card"><h3>Access</h3>'
+ +'<div class="item"><span><strong>Maintenance mode</strong><div class="small muted">Visitors see a maintenance page. Admin stays open.</div></span>'+sw("site.maintenance","Maintenance mode")+'</div>'
+ +'<div class="item"><span><strong>Registration open</strong><div class="small muted">Register-first: no guest downloads or tools.</div></span>'+sw("site.registrationOpen","Registration open")+'</div>'
+ +'<div style="margin-top:12px">'+field("Auto-logout after idle (minutes)","site-idle",s.autoLogoutMinutes,"number",'min="1"')+'</div>'
+ +'<h3 style="margin-top:18px">Referral rewards</h3><div class="grid g2" style="margin-top:12px">'
+ +field("Coins for both users","ref-coins",SETTINGS.referral.coins,"number",'min="0"')
+ +field("Free tries for both users","ref-tries",SETTINGS.referral.tries,"number",'min="0"')
+ +'</div><p class="small muted">When a friend registers with an invite link, both users get the reward.</p>'
+ +pubBtn("Publish access & referral")+'</div></div>'
+ +'<div class="card" style="margin-top:16px"><h3>How publishing works</h3>'
+ +'<p class="muted small">This is the separate CLIPPJET admin file (<span class="mono">admin.html</span>) beside the front-end (<span class="mono">index.html</span>). '
+ +'Publishing sends the full settings object to <span class="mono">PUT /api/admin/settings</span> with your admin session; the front-end reads <span class="mono">GET /api/settings</span>, so your prices, free-try rules, services, ads, announcement and maintenance state control the site for every user. '
+ +'Success is shown only when the server confirms. Export/import moves the same settings JSON between environments.</p>'
+ +'<div class="row"><a class="btn2" href="index.html">← Back to CLIPPJET site</a>'
+ +'<button class="btn2" id="exportBtn2">Export settings JSON</button>'
+ +'<button class="btn2" id="importBtn2">Import settings JSON</button>'
+ +'<button class="btn2 danger" id="resetBtn2">Reset to defaults</button></div></div>'
+ +'</section>';
+}
+
+/* ================= Collect / validate / publish ================= */
+function val(id){var el=document.getElementById(id);return el?el.value:""}
+function num(id){return parseFloat(val(id))}
+function int(id){return parseInt(val(id),10)}
+function collect(){
+ var s=SETTINGS;
+ s.plans.forEach(function(p,i){
+  p.name=val("plan-"+i+"-name").trim();p.priceUsd=num("plan-"+i+"-price");
+  p.durationDays=int("plan-"+i+"-days");p.bonusCoins=int("plan-"+i+"-coins");
+  p.badge=val("plan-"+i+"-badge").trim();
+  p.features=val("plan-"+i+"-features").split("\n").map(function(x){return x.trim()}).filter(Boolean);
+ });
+ s.coinPacks.forEach(function(p,i){
+  p.coins=int("pack-"+i+"-coins");p.bonusCoins=int("pack-"+i+"-bonus");p.priceUsd=num("pack-"+i+"-price");
+ });
+ Object.keys(s.coinCosts).forEach(function(k){s.coinCosts[k]=int("cc-"+k)});
+ s.freeTries.count=int("ft-count");s.freeTries.resetHours=int("ft-hours");
+ s.freeTries.maxQuality=val("ft-quality");s.freeTries.maxDurationMinutes=int("ft-mins");
+ s.freeTries.maxFileMb=int("ft-mb");s.freeTries.rewardedAdBonusTries=int("ft-reward");
+ s.freeTries.watermarkText=val("ft-wmtext").trim();s.freeTries.watermarkOpacity=int("ft-wmopacity");
+ ["top","inFeed","sticky","interstitial","rewarded"].forEach(function(k){s.ads[k].code=val("adcode-"+k)});
+ s.nowpayments.ipnUrl=val("np-ipn").trim();s.nowpayments.successUrl=val("np-success").trim();
+ s.nowpayments.cancelUrl=val("np-cancel").trim();s.nowpayments.minimumUsd=num("np-minimum");
+ s.storage.b2.bucket=val("b2-bucket").trim();s.storage.b2.endpoint=val("b2-endpoint").trim();
+ s.storage.b2.keyId=val("b2-keyid").trim();
+ s.storage.extraction.endpoint=val("api-extract").trim();
+ s.storage.fish.endpoint=val("api-fish").trim();s.storage.fish.model=val("api-fishmodel").trim();
+ s.site.name=val("site-name").trim();s.site.tagline=val("site-tagline").trim();
+ s.site.supportEmail=val("site-email").trim();s.site.heroHeadline=val("site-hero").trim();
+ s.site.heroSubtext=val("site-herosub").trim();s.site.announcement=val("site-announce").trim();
+ s.site.autoLogoutMinutes=int("site-idle");
+ s.referral.coins=int("ref-coins");s.referral.tries=int("ref-tries");
+ return s;
+}
+function validate(s){
+ function bad(m){return m}
+ if(!s.site.name)return bad("Site name cannot be empty.");
+ if(!s.site.heroHeadline)return bad("Hero headline cannot be empty.");
+ if(s.site.supportEmail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s.site.supportEmail))return bad("Support email is not a valid email address.");
+ if(!(s.site.autoLogoutMinutes>=1))return bad("Auto-logout must be at least 1 minute.");
+ for(var i=0;i<s.plans.length;i++){var p=s.plans[i];
+  if(!p.name)return bad("Every plan needs a name.");
+  if(!(p.priceUsd>=0))return bad("Plan price cannot be empty or below $0 ("+p.name+").");
+  if(!(p.durationDays>=0))return bad("Plan duration cannot be below 0 days ("+p.name+").");
+  if(!(p.bonusCoins>=0))return bad("Bonus coins cannot be below 0 ("+p.name+").");}
+ for(var j=0;j<s.coinPacks.length;j++){var pk=s.coinPacks[j];
+  if(!(pk.coins>=0)||!(pk.bonusCoins>=0))return bad("Coin pack amounts cannot be below 0.");
+  if(!(pk.priceUsd>=0))return bad("Coin pack price cannot be empty or below $0.");}
+ var ck=Object.keys(s.coinCosts);
+ for(var c=0;c<ck.length;c++)if(!(s.coinCosts[ck[c]]>=0))return bad("Coin costs cannot be empty or below 0.");
+ var ft=s.freeTries;
+ if(!(ft.count>=0))return bad("Free tries cannot be below 0.");
+ if(!(ft.resetHours>=1))return bad("Free tries reset must be at least 1 hour.");
+ if(["360p","480p"].indexOf(ft.maxQuality)<0)return bad("Free max quality must be 360p or 480p.");
+ if(!(ft.maxDurationMinutes>=0)||!(ft.maxFileMb>=0)||!(ft.rewardedAdBonusTries>=0))
+  return bad("Free-try limits cannot be below 0.");
+ if(ft.watermarkOn&&!ft.watermarkText)return bad("Watermark text cannot be empty while watermark is on.");
+ if(!(ft.watermarkOpacity>=0&&ft.watermarkOpacity<=100))return bad("Watermark opacity must be between 0 and 100.");
+ if(!(s.referral.coins>=0)||!(s.referral.tries>=0))return bad("Referral rewards cannot be below 0.");
+ for(var v=0;v<s.services.length;v++){var sv=s.services[v];
+  if(["FREE TRY","COIN","PREMIUM"].indexOf(sv.access)<0)return bad("Service access is invalid: "+sv.name);
+  if(!(sv.coinCost>=0))return bad("Service coin price cannot be below 0: "+sv.name);}
+ var urls=[["NOWPayments IPN URL",s.nowpayments.ipnUrl],["NOWPayments success URL",s.nowpayments.successUrl],
+  ["NOWPayments cancel URL",s.nowpayments.cancelUrl],["Backblaze B2 endpoint",s.storage.b2.endpoint],
+  ["Extraction API endpoint",s.storage.extraction.endpoint],["Fish Audio endpoint",s.storage.fish.endpoint]];
+ for(var u=0;u<urls.length;u++)if(urls[u][1]&&urls[u][1].indexOf("https://")!==0)
+  return bad(urls[u][0]+" must start with https://");
+ if(!(s.nowpayments.minimumUsd>=0))return bad("NOWPayments minimum cannot be below $0.");
+ if(["sandbox","live"].indexOf(s.nowpayments.mode)<0)return bad("NOWPayments mode must be sandbox or live.");
+ return null;
+}
+var publishing=false;
+function publish(){
+ if(publishing)return;
+ var s=collect();var problem=validate(s);
+ if(problem){setStatus(problem,"err");toast(problem);return}
+ publishing=true;
+ $$("[data-publish],#publishBtn").forEach(function(b){b.disabled=true});
+ setStatus("Publishing to server…","");
+ api("/api/admin/settings",{method:"PUT",body:s}).then(function(res){
+  var saved=unwrap(res,["settings"]);
+  if(saved&&typeof saved==="object"&&saved.version!==undefined)
+   SETTINGS=mergeSettings(defaultSettings(),saved);
+  SETTINGS.updatedAt=(saved&&saved.updatedAt)||new Date().toISOString();
+  dirty=false;settingsLoaded=true;DATA.errors.settings=null;
+  setStatus("Published to server — the front-end now uses these prices and rules for all users.","ok");
+  toast("Published. CLIPPJET front-end updated for all users.");
+ }).catch(function(e){
+  dirty=true;
+  setStatus("Publish failed: "+e.message+" Nothing was changed on the front-end.","err");
+  toast("Publish failed: "+e.message);
+ }).then(function(){
+  publishing=false;
+  $$("[data-publish],#publishBtn").forEach(function(b){b.disabled=false});
+ });
+}
+function exportSettings(){
+ var s=collect();var problem=validate(s);
+ if(problem){setStatus(problem,"err");toast(problem);return}
+ download("clippjet-settings.json",JSON.stringify(s,null,2),"application/json");
+ toast("Settings JSON downloaded.");
+}
+function importSettingsFile(file){
+ if(!file)return;
+ file.text().then(function(text){
+  var parsed;try{parsed=JSON.parse(text)}catch(e){toast("That file is not valid JSON.");return}
+  var incoming=unwrap(parsed,["settings"]);
+  if(!incoming||incoming.version!==1){toast("That file is not a CLIPPJET settings v1 file.");return}
+  var merged=mergeSettings(defaultSettings(),incoming);
+  var problem=validate(merged);
+  if(problem){toast("Import stopped: "+problem);return}
+  SETTINGS=merged;build();dirty=true;
+  setStatus("Settings imported. Review them, then publish to update the front-end.","warn");
+  toast("Settings imported. Review, then publish.");
+ }).catch(function(){toast("Could not read that file.")});
+}
+function resetDefaults(){
+ openModal('<h3>Reset to defaults?</h3><p class="muted">This loads the original CLIPPJET prices and rules into the form. Nothing changes on the front-end until you publish.</p>'
+ +'<div class="row"><button class="btn" id="resetGo" style="flex:1">Load defaults</button><button class="btn2" data-close>Cancel</button></div>');
+ $("#resetGo").onclick=function(){
+  SETTINGS=defaultSettings();closeModal();build();dirty=true;
+  setStatus("Defaults loaded. Publish to apply them to the front-end.","warn");
+  toast("Defaults loaded. Publish to apply.");};
+}
+
+/* ================= Wiring ================= */
+function wireSwitches(root,after){
+ $$(".switch",root||document).forEach(function(el){
+  if(el.dataset.wired&&!after)return;el.dataset.wired="1";
+  el.onclick=function(){
+   var v=el.getAttribute("aria-checked")!=="true";
+   el.setAttribute("aria-checked",v);
+   var path=el.getAttribute("data-path");
+   if(path)setPath(path,v);
+   markDirty();
+   toast((v?"Turned on":"Turned off")+" — publish to apply to the front-end.");
+   if(after)after(el,v);
+  };
+ });
+}
+function build(){
+ $("#main").innerHTML=secOverview()+secUsers()+secPayments()+secPlans()+secServices()+secAds()+secNow()+secStorage()+secSettings();
+ buildNav();go(current);renderUsers();renderPayments();renderServices();
+ wireSwitches($("#main"));
+ $$("[data-jump]").forEach(function(b){b.onclick=function(){go(b.getAttribute("data-jump"))}});
+ $$("[data-publish]").forEach(function(b){b.onclick=publish});
+ $$("[data-retry]").forEach(function(b){b.onclick=function(){loadAll()}});
+ $$("[data-integ-refresh]").forEach(function(b){b.onclick=function(){
+  b.disabled=true;loadIntegrations().then(function(){b.disabled=false;toast("Server status refreshed.")});}});
+ $("#main").addEventListener("input",function(e){
+  if(e.target.closest&&e.target.closest(".toolbar"))return;
+  markDirty();
+ });
+ var wm=$("#ft-wmtext");if(wm)wm.addEventListener("input",function(){$("#wmPreview").textContent=this.value||"CLIPPJET"});
+ var ov=$("#ovRefresh");if(ov)ov.onclick=function(){loadAll();toast("Refreshing from server…")};
+ ["userSearch","userPlan","userStatus"].forEach(function(id){
+  $("#"+id).addEventListener("input",renderUsers);$("#"+id).addEventListener("change",renderUsers);});
+ $("#userReset").onclick=function(){$("#userSearch").value="";$("#userPlan").value="";$("#userStatus").value="";renderUsers()};
+ $("#usersRefresh").onclick=function(){loadUsers().then(function(){toast("Users refreshed from server.")})};
+ $("#usersCsv").onclick=function(){
+  download("clippjet-users.csv",csv([["Name","Email","Plan","Coins","Free tries left","Status","Joined"]]
+   .concat(DATA.users.map(normUser).map(function(u){return[u.name,u.email,u.plan,u.coins,u.tries,u.status,u.joined]}))),"text/csv");
+  toast("Users CSV downloaded.");};
+ $("#addUser").onclick=function(){
+  openModal('<h3>Add user</h3><div style="display:grid;gap:12px;margin-top:14px">'
+  +field("Full name","newName","")+field("Email","newEmail","","email")
+  +field("Password","newPassword","","password")
+  +'<div><label for="newPlan">Plan</label><select id="newPlan"><option>Free</option><option>Premium</option></select></div>'
+  +field("Starting coins","newCoins",0,"number",'min="0"')+'</div><p class="err" id="newErr"></p>'
+  +'<div class="row"><button class="btn" id="newGo" style="flex:1">Add user</button><button class="btn2" data-close>Cancel</button></div>');
+  $("#newGo").onclick=function(){
+   var name=$("#newName").value.trim(),email=$("#newEmail").value.trim(),pw=$("#newPassword").value;
+   if(!name){$("#newErr").textContent="Enter the user's name.";return}
+   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){$("#newErr").textContent="Enter a valid email address.";return}
+   if(pw.length<8){$("#newErr").textContent="Password must be at least 8 characters.";return}
+   var btn=this;btn.disabled=true;
+   api("/api/admin/users",{method:"POST",body:{name:name,email:email,password:pw,
+     plan:$("#newPlan").value,coins:Math.max(0,parseInt($("#newCoins").value,10)||0)}})
+    .then(function(){closeModal();toast(name+" added to CLIPPJET.");return loadUsers();})
+    .catch(function(e){btn.disabled=false;$("#newErr").textContent=e.message;});
+  };
+ };
+ ["paySearch","payStatus","payCoin"].forEach(function(id){
+  $("#"+id).addEventListener("input",renderPayments);$("#"+id).addEventListener("change",renderPayments);});
+ $("#payReset").onclick=function(){$("#paySearch").value="";$("#payStatus").value="";$("#payCoin").value="";renderPayments()};
+ $("#payRefresh").onclick=function(){loadPayments().then(function(){toast("Payments refreshed from server.")})};
+ $("#payCsv").onclick=function(){
+  download("clippjet-payments.csv",csv([["Order","Invoice ID","Payment ID","User","Item","Amount USD","Coin","Status","Date"]]
+   .concat(DATA.payments.map(normPay).map(function(p){return[p.order,p.invoice,p.pay,p.user,p.item,p.amount,p.coin,p.status,p.date]}))),"text/csv");
+  toast("Payments CSV downloaded.");};
+ ["svcSearch","svcCat","svcState"].forEach(function(id){
+  $("#"+id).addEventListener("input",renderServices);$("#"+id).addEventListener("change",renderServices);});
+ $("#svcReset").onclick=function(){$("#svcSearch").value="";$("#svcCat").value="";$("#svcState").value="";renderServices()};
+ function setMode(m){SETTINGS.nowpayments.mode=m;
+  $("#npSandbox").classList.toggle("active",m==="sandbox");
+  $("#npLive").classList.toggle("active",m==="live");
+  $("#npBase").textContent=m==="live"?"https://api.nowpayments.io/v1":"https://api-sandbox.nowpayments.io/v1";
+  markDirty();toast("NOWPayments mode: "+(m==="live"?"LIVE — real crypto payments.":"Sandbox — test payments only.")+" Publish to apply.");}
+ $("#npSandbox").onclick=function(){setMode("sandbox")};
+ $("#npLive").onclick=function(){setMode("live")};
+ $("#exportBtn2").onclick=exportSettings;
+ $("#importBtn2").onclick=function(){$("#importFile").click()};
+ $("#resetBtn2").onclick=resetDefaults;
+}
+
+/* ================= Data loading ================= */
+function loadStats(){return api("/api/admin/stats").then(function(d){
+  DATA.stats=unwrap(d,["stats"])||{};DATA.errors.stats=null;
+ }).catch(function(e){DATA.stats=null;DATA.errors.stats=e.message;});}
+function loadUsers(){return api("/api/admin/users").then(function(d){
+  var list=unwrap(d,["users","items","data"]);DATA.users=Array.isArray(list)?list:[];DATA.errors.users=null;
+  renderUsers();
+ }).catch(function(e){DATA.users=[];DATA.errors.users=e.message;renderUsers();});}
+function loadPayments(){return api("/api/admin/payments").then(function(d){
+  var list=unwrap(d,["payments","items","data"]);DATA.payments=Array.isArray(list)?list:[];DATA.errors.payments=null;
+  renderPayments();
+ }).catch(function(e){DATA.payments=[];DATA.errors.payments=e.message;renderPayments();});}
+function loadIntegrations(){return api("/api/admin/integrations/status").then(function(d){
+  DATA.integrations=unwrap(d,["integrations","status"])||{};DATA.errors.integrations=null;
+ }).catch(function(e){DATA.integrations=null;DATA.errors.integrations=e.message;})
+ .then(function(){["integOverview","integNow","integStorage"].forEach(function(id){
+   var el=document.getElementById(id);if(el)el.innerHTML=integRows();});});}
+function loadSettings(){return api("/api/settings").then(function(d){
+  var incoming=unwrap(d,["settings"]);
+  if(incoming&&typeof incoming==="object")SETTINGS=mergeSettings(defaultSettings(),incoming);
+  settingsLoaded=true;DATA.errors.settings=null;dirty=false;
+  setStatus("Settings loaded from server. Change prices or rules, then publish to update the front-end.","ok");
+ }).catch(function(e){
+  settingsLoaded=false;DATA.errors.settings=e.message;
+  setStatus("Could not load settings from server: "+e.message,"err");
+ });}
+function loadAll(){
+ return Promise.all([loadStats(),loadUsers(),loadPayments(),loadIntegrations(),loadSettings()])
+  .then(function(){build();});
+}
+
+/* ================= Auth (server session, admin role required) ================= */
+function showSignIn(message){
+ $("#app").style.display="none";$("#auth").style.display="grid";
+ $("#authBody").innerHTML=
+  '<form id="signInForm" style="text-align:left;margin-top:18px">'
+  +'<label for="adminEmail">Admin email</label>'
+  +'<input id="adminEmail" type="email" autocomplete="username" required placeholder="you@example.com">'
+  +'<div style="margin-top:12px"><label for="adminPassword">Password</label>'
+  +'<input id="adminPassword" type="password" autocomplete="current-password" required placeholder="Your admin password"></div>'
+  +'<p class="err" id="authErr">'+esc(message||"")+'</p>'
+  +'<button class="btn" style="width:100%" id="signInBtn" type="submit">Sign in to Admin</button></form>'
+  +'<p class="small muted" style="margin-top:14px">Access is verified on the server. Only accounts with the admin role can open this panel.</p>';
+ $("#signInForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var btn=$("#signInBtn");btn.disabled=true;btn.textContent="Signing in…";
+  api("/api/admin/auth/signin",{method:"POST",body:{
+    email:$("#adminEmail").value.trim(),password:$("#adminPassword").value}})
+   .then(function(){return checkSession();})
+   .catch(function(err){
+    btn.disabled=false;btn.textContent="Sign in to Admin";
+    $("#authErr").textContent=err.status===401||err.status===403
+     ?"Wrong email or password, or this account is not an admin."
+     :err.message;
+   });
+ });
+}
+function showDenied(me){
+ $("#app").style.display="none";$("#auth").style.display="grid";
+ $("#authBody").innerHTML=
+  '<div class="errbox" style="text-align:left;margin-top:18px"><strong>Access denied.</strong> '
+  +'This account'+(me&&me.email?" ("+esc(me.email)+")":"")+' does not have the admin role, so no admin data is shown.</div>'
+  +'<button class="btn2" style="width:100%" id="deniedSignOut">Sign out</button>';
+ $("#deniedSignOut").onclick=signOut;
+}
+function enterAdmin(me){
+ DATA.me=me;
+ $("#auth").style.display="none";$("#app").style.display="block";
+ $("#adminWho").textContent="Signed in as "+(me.email||me.name||"admin")+" — front-end control room";
+ build();
+ setStatus("Loading settings from server…","");
+ loadAll();
+}
+function checkSession(){
+ return api("/api/admin/me").then(function(d){
+  var me=unwrap(d,["user","admin","me"])||{};
+  if(me.role==="admin"||me.isAdmin===true){enterAdmin(me);return true;}
+  if(me&&Object.keys(me).length){showDenied(me);return false;}
+  showSignIn("");return false;
+ }).catch(function(e){
+  if(e.status===401||e.status===403){showSignIn("");return false;}
+  showSignIn(e.message);return false;
+ });
+}
+function signOut(){
+ api("/api/admin/auth/signout",{method:"POST",body:{}})
+  .catch(function(){})
+  .then(function(){
+   DATA={me:null,stats:null,users:[],payments:[],integrations:null,
+    errors:{stats:null,users:null,payments:null,settings:null,integrations:null}};
+   SETTINGS=defaultSettings();dirty=false;settingsLoaded=false;csrfToken=null;
+   showSignIn("");toast("Signed out.");
+  });
+}
+$("#signOutBtn").onclick=signOut;
+$("#publishBtn").onclick=publish;
+$("#exportBtn").onclick=exportSettings;
+$("#importBtn").onclick=function(){$("#importFile").click()};
+$("#importFile").addEventListener("change",function(){importSettingsFile(this.files[0]);this.value="";});
+$("#resetBtn").onclick=resetDefaults;
+checkSession();
+</script>
+</body>
+</html>
