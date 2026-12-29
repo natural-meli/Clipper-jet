@@ -1,0 +1,18 @@
+{
+  "name": "clippjet-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CLIPPJET production backend: Cloudflare Worker + D1, NOWPayments crypto payments, Backblaze B2, Fish Audio.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create clippjet-db",
+    "db:schema": "wrangler d1 execute clippjet-db --remote --file=./schema.sql",
+    "db:schema:local": "wrangler d1 execute clippjet-db --local --file=./schema.sql",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^3.90.0"
+  }
+}
